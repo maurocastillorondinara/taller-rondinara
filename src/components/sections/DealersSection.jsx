@@ -7,28 +7,20 @@ const DealersSection = () => {
     const dealers = [
         {
             id: 1,
-            name: 'Taller Rondinara - Centro',
-            address: 'Av. Corrientes 1234, CABA',
-            phone: '+54 11 1234-5678',
-            email: 'centro@tallerrondinara.com',
-            hours: 'Lun-Vie: 8:00-18:00, Sáb: 9:00-13:00',
+            name: 'Torneria Rondinara',
+            address: 'Marcelo, Fitte 365, Mar del Plata',
+            phone: '+5492236218244',
+            email: 'natty.rondinara@gmail.com',
+            hours: 'Lun-Vie: 8:00-16:00',
         },
         {
             id: 2,
-            name: 'Taller Rondinara - Norte',
-            address: 'Av. del Libertador 5678, Vicente López',
-            phone: '+54 11 2345-6789',
-            email: 'norte@tallerrondinara.com',
-            hours: 'Lun-Vie: 8:00-18:00, Sáb: 9:00-13:00',
-        },
-        {
-            id: 3,
-            name: 'Taller Rondinara - Sur',
-            address: 'Av. Hipólito Yrigoyen 9012, Avellaneda',
-            phone: '+54 11 3456-7890',
-            email: 'sur@tallerrondinara.com',
-            hours: 'Lun-Vie: 8:00-18:00, Sáb: 9:00-13:00',
-        },
+            name: 'Cardanes Rondinara',
+            address: 'Olazábal 2219, Mar del Plata',
+            phone: '+542236327355',
+            email: 'fabiorondi@hotmail.com',
+            hours: 'Lun-Vie: 8:00-17:00',
+        }
     ];
 
     return (

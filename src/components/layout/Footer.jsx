@@ -47,7 +47,7 @@ const Footer = () => {
                         <h4 className="footer__subtitle">Síguenos</h4>
                         <div className="footer__social">
                             <a
-                                href="https://facebook.com"
+                                href="https://facebook.com/RondinaraTorneria"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Facebook"
@@ -55,20 +55,12 @@ const Footer = () => {
                                 Facebook
                             </a>
                             <a
-                                href="https://instagram.com"
+                                href="https://instagram.com/torneriarondinara/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
                             >
                                 Instagram
-                            </a>
-                            <a
-                                href="https://twitter.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Twitter"
-                            >
-                                Twitter
                             </a>
                         </div>
                     </div>
