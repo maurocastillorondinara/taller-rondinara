@@ -1,0 +1,74 @@
+.process__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    counter-reset: step;
+}
+
+.process__step {
+    position: relative;
+    padding: 2rem 1.5rem;
+    background: var(--color-ink-1);
+    border: 1px solid var(--color-ink-line);
+    border-radius: var(--radius-md);
+}
+
+/* Línea que une los pasos en escritorio. */
+.process__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 3.25rem;
+    right: -1.25rem;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--color-red);
+}
+
+.process__index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-red);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.process__title {
+    margin-top: 1.25rem;
+    font-size: 1.4rem;
+}
+
+.process__text {
+    margin-top: 0.5rem;
+    color: var(--color-text-muted-dark);
+}
+
+.process__cta {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 960px) {
+    .process__steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process__step::after {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .process__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .process__cta .button {
+        width: 100%;
+    }
+}

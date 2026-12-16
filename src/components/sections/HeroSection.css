@@ -1,84 +1,132 @@
 .hero {
     position: relative;
-    min-height: 100vh;
+    overflow: hidden;
+    min-height: 100svh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray-dark) 100%);
+    padding: calc(var(--header-height) + 3rem) 0 4rem;
+    background:
+        radial-gradient(60% 70% at 80% 50%, rgba(235, 35, 38, 0.18), transparent 70%),
+        var(--color-black);
     color: var(--color-white);
-    padding-top: var(--header-height);
-    overflow: hidden;
 }
 
-.hero::before {
-    content: '';
+/* Franja roja diagonal: el corte del logo llevado a la página. */
+.hero__stripe {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(235,35,38,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
-    opacity: 0.3;
+    top: -20%;
+    right: -8%;
+    width: 22%;
+    height: 140%;
+    background: var(--color-red);
+    transform: skewX(-14deg);
+    opacity: 0.9;
 }
 
-.hero__overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 30% 50%,
-            rgba(235, 35, 38, 0.2) 0%,
-            transparent 50%);
-}
-
-.hero__content {
+.hero__grid {
     position: relative;
-    z-index: 1;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-    animation: fadeIn 1s ease-out;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 3rem;
 }
 
 .hero__title {
-    font-size: var(--font-size-h1);
-    font-weight: 800;
-    margin-bottom: var(--spacing-md);
-    line-height: 1.1;
-    text-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.5);
+    margin-top: 1.25rem;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 0.95;
 }
 
-.hero__subtitle {
-    font-size: var(--font-size-large);
-    margin-bottom: var(--spacing-xl);
-    color: var(--color-gray-medium);
-    line-height: 1.6;
+.hero__highlight {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-red);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--color-red);
+}
+
+.hero__lead {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--color-text-muted-dark);
 }
 
 .hero__actions {
     display: flex;
-    gap: var(--spacing-md);
-    justify-content: center;
     flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.25rem;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+.hero__proofs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 0.75rem 2rem;
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-ink-line);
+}
+
+.hero__proofs li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    color: var(--color-white);
+}
+
+.hero__proofs .icon {
+    color: var(--color-red);
+    flex-shrink: 0;
+}
+
+.hero__visual {
+    display: flex;
+    justify-content: center;
+}
+
+.hero__visual img {
+    width: min(100%, 26rem);
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 0 0 1px var(--color-ink-line),
+        0 40px 80px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 900px) {
     .hero {
-        min-height: 80vh;
+        min-height: auto;
+        padding-top: calc(var(--header-height) + 2.5rem);
     }
 
-    .hero__title {
-        font-size: var(--font-size-h2);
+    .hero__grid {
+        grid-template-columns: 1fr;
     }
 
-    .hero__subtitle {
-        font-size: var(--font-size-base);
+    .hero__visual {
+        display: none;
     }
 
-    .hero__actions {
-        flex-direction: column;
-        align-items: stretch;
+    .hero__stripe {
+        width: 30%;
+        right: -22%;
+        opacity: 0.75;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero__actions .button {
+        width: 100%;
+    }
+
+    .hero__proofs {
+        grid-template-columns: 1fr;
     }
 }

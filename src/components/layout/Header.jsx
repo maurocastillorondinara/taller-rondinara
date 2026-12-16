@@ -1,109 +1,90 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useScrollPosition from '../../hooks/useScrollPosition';
+import Button from '../ui/Button';
+import { whatsappUrl } from '../../data/site';
+import logo from '../../assets/logo-horizontal.jpg';
 import './Header.css';
 
+const links = [
+    { id: 'servicios', label: 'Servicios' },
+    { id: 'como-trabajamos', label: 'Cómo trabajamos' },
+    { id: 'nosotros', label: 'Nosotros' },
+    { id: 'locales', label: 'Locales' },
+    { id: 'seguinos', label: 'Seguinos' },
+];
+
 const Header = () => {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const scrollPosition = useScrollPosition();
+    const [isOpen, setIsOpen] = useState(false);
+    const scrolled = useScrollPosition() > 24;
 
-    const toggleMobileMenu = () => {
-        setIsMobileMenuOpen(!isMobileMenuOpen);
-    };
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isOpen]);
 
-    const handleNavClick = sectionId => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-            setIsMobileMenuOpen(false);
-        }
-    };
-
-    const headerClasses = `header ${scrollPosition > 50 ? 'header--scrolled' : ''}`;
+    const close = () => setIsOpen(false);
 
     return (
-        <header className={headerClasses}>
-            <div className="container">
-                <div className="header__content">
-                    <div className="header__logo">
-                        <h1 className="header__logo-text">
-                            Taller <span className="text-red">Rondinara</span>
-                        </h1>
-                    </div>
+        <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
+            <div className="container header__bar">
+                <a href="#inicio" className="header__logo" onClick={close}>
+                    <img src={logo} alt="Tornería Rondinara" width="646" height="218" />
+                </a>
 
-                    {/* Desktop Navigation */}
-                    <nav className="header__nav">
-                        <ul className="header__nav-list">
-                            <li>
-                                <button onClick={() => handleNavClick('inicio')}>
-                                    Inicio
-                                </button>
+                <nav className="header__nav" aria-label="Principal">
+                    <ul>
+                        {links.map(link => (
+                            <li key={link.id}>
+                                <a href={`#${link.id}`}>{link.label}</a>
                             </li>
-                            <li>
-                                <button onClick={() => handleNavClick('servicios')}>
-                                    Servicios
-                                </button>
-                            </li>
-                            <li>
-                                <button onClick={() => handleNavClick('nosotros')}>
-                                    Nosotros
-                                </button>
-                            </li>
-                            <li>
-                                <button onClick={() => handleNavClick('concesionarios')}>
-                                    Concesionarios
-                                </button>
-                            </li>
-                            <li>
-                                <button onClick={() => handleNavClick('contacto')}>
-                                    Contacto
-                                </button>
-                            </li>
-                        </ul>
-                    </nav>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="header__mobile-toggle"
-                        onClick={toggleMobileMenu}
-                        aria-label="Toggle menu"
-                    >
-                        <span className={`hamburger ${isMobileMenuOpen ? 'hamburger--open' : ''}`}>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </span>
-                    </button>
-                </div>
-
-                {/* Mobile Navigation */}
-                <nav className={`header__mobile-nav ${isMobileMenuOpen ? 'header__mobile-nav--open' : ''}`}>
-                    <ul className="header__mobile-nav-list">
-                        <li>
-                            <button onClick={() => handleNavClick('inicio')}>Inicio</button>
-                        </li>
-                        <li>
-                            <button onClick={() => handleNavClick('servicios')}>
-                                Servicios
-                            </button>
-                        </li>
-                        <li>
-                            <button onClick={() => handleNavClick('nosotros')}>
-                                Nosotros
-                            </button>
-                        </li>
-                        <li>
-                            <button onClick={() => handleNavClick('concesionarios')}>
-                                Concesionarios
-                            </button>
-                        </li>
-                        <li>
-                            <button onClick={() => handleNavClick('contacto')}>
-                                Contacto
-                            </button>
-                        </li>
+                        ))}
                     </ul>
                 </nav>
+
+                <Button
+                    href={whatsappUrl()}
+                    variant="primary"
+                    size="md"
+                    icon="whatsapp"
+                    className="header__cta"
+                >
+                    Pedir presupuesto
+                </Button>
+
+                <button
+                    className={`header__toggle ${isOpen ? 'is-open' : ''}`}
+                    onClick={() => setIsOpen(open => !open)}
+                    aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+                    aria-expanded={isOpen}
+                    aria-controls="menu-movil"
+                >
+                    <span />
+                    <span />
+                    <span />
+                </button>
             </div>
+
+            <nav
+                id="menu-movil"
+                className={`header__mobile ${isOpen ? 'is-open' : ''}`}
+                aria-label="Menú móvil"
+                hidden={!isOpen}
+            >
+                <ul>
+                    {links.map(link => (
+                        <li key={link.id}>
+                            <a href={`#${link.id}`} onClick={close}>
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <Button href={whatsappUrl()} variant="whatsapp" size="lg" icon="whatsapp" onClick={close}>
+                    Escribinos por WhatsApp
+                </Button>
+            </nav>
         </header>
     );
 };

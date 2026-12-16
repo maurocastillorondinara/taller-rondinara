@@ -39,6 +39,18 @@ If using nvm, run:
 nvm use
 ```
 
+## Convención: sin cursor de texto
+
+El sitio no muestra el cursor de texto ni permite seleccionar texto por accidente
+(tarjetas, títulos, imágenes, botones). La regla global está en `src/index.css`
+(comentario «REGLA GLOBAL») y aplica también a los elementos nuevos.
+
+- Para que un dato se pueda copiar (dirección, teléfono, email), agregar la clase
+  `selectable` al elemento: se selecciona, pero conserva la flecha.
+- No usar `cursor: text`, `cursor: auto`, `user-select: text|auto` ni
+  `contentEditable` fuera de `src/index.css`.
+- `npm run lint` ejecuta `scripts/check-css-guard.mjs`, que rechaza esos casos.
+
 ## Tech Stack
 
 - **React** 19.2.0
@@ -51,10 +63,10 @@ nvm use
 src/
 ├── components/
 │   ├── layout/        # Header, Footer
-│   ├── sections/      # Hero, About, Services, Dealers
-│   └── ui/           # Button, Card, SectionContainer
+│   ├── sections/      # Hero, Services, Process, About, Locations, Cta
+│   └── ui/           # Button, Icon, WhatsAppFloat
+├── data/site.js      # Teléfonos, WhatsApp, redes, sedes y servicios
 ├── hooks/            # Custom React hooks
-├── styles/           # Global styles
 ├── App.jsx           # Main application component
 └── index.css         # CSS variables and global styles
 ```
