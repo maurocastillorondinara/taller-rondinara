@@ -1,77 +1,71 @@
-import React from 'react';
+import Icon from '../ui/Icon';
+import { locations, socials, whatsappUrl } from '../../data/site';
+import logo from '../../assets/logo-horizontal.jpg';
 import './Footer.css';
 
 const Footer = () => {
-    const currentYear = new Date().getFullYear();
+    const year = new Date().getFullYear();
 
     return (
         <footer id="contacto" className="footer">
-            <div className="container">
-                <div className="footer__content">
-                    <div className="footer__section">
-                        <h3 className="footer__title">Taller Rondinara</h3>
-                        <p className="footer__description">
-                            Servicio de excelencia en mantenimiento y reparación de vehículos
-                            desde 1995.
-                        </p>
-                    </div>
+            <div className="container footer__grid">
+                <div className="footer__brand">
+                    <img src={logo} alt="Tornería Rondinara" width="646" height="218" loading="lazy" />
+                    <p>Tornería especializada en camiones y transporte pesado. Mar del Plata, Buenos Aires.</p>
+                </div>
 
-                    <div className="footer__section">
-                        <h4 className="footer__subtitle">Enlaces Rápidos</h4>
-                        <ul className="footer__links">
+                {locations.map(location => (
+                    <div key={location.id} className="footer__col">
+                        <h3>{location.name}</h3>
+                        <ul className="selectable">
                             <li>
-                                <a href="#servicios">Servicios</a>
+                                {location.address}, {location.city}
+                            </li>
+                            <li>{location.hours}</li>
+                            <li>
+                                <a href={`tel:${location.phone}`}>{location.phoneLabel}</a>
                             </li>
                             <li>
-                                <a href="#nosotros">Nosotros</a>
-                            </li>
-                            <li>
-                                <a href="#concesionarios">Concesionarios</a>
-                            </li>
-                            <li>
-                                <a href="#contacto">Contacto</a>
+                                <a href={`mailto:${location.email}`}>{location.email}</a>
                             </li>
                         </ul>
                     </div>
+                ))}
 
-                    <div className="footer__section">
-                        <h4 className="footer__subtitle">Contacto</h4>
-                        <ul className="footer__contact">
-                            <li>📞 +54 11 1234-5678</li>
-                            <li>✉️ info@tallerrondinara.com</li>
-                            <li>📍 Buenos Aires, Argentina</li>
-                        </ul>
-                    </div>
-
-                    <div className="footer__section">
-                        <h4 className="footer__subtitle">Síguenos</h4>
-                        <div className="footer__social">
+                <div id="seguinos" className="footer__col">
+                    <h3>Seguinos</h3>
+                    <ul className="footer__social">
+                        {socials.map(social => (
+                            <li key={social.id}>
+                                <a
+                                    href={social.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${social.label} ${social.handle}`}
+                                    title={social.label}
+                                >
+                                    <Icon name={social.id} size={22} />
+                                </a>
+                            </li>
+                        ))}
+                        <li>
                             <a
-                                href="https://facebook.com/RondinaraTorneria"
+                                href={whatsappUrl()}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Facebook"
+                                aria-label={`WhatsApp ${locations[0].phoneLabel}`}
+                                title="WhatsApp"
+                                className="footer__social-whatsapp"
                             >
-                                Facebook
+                                <Icon name="whatsapp" size={22} />
                             </a>
-                            <a
-                                href="https://instagram.com/torneriarondinara/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Instagram"
-                            >
-                                Instagram
-                            </a>
-                        </div>
-                    </div>
+                        </li>
+                    </ul>
                 </div>
+            </div>
 
-                <div className="footer__bottom">
-                    <p>
-                        &copy; {currentYear} Taller Rondinara. Todos los derechos
-                        reservados.
-                    </p>
-                </div>
+            <div className="container footer__bottom">
+                <p>© {year} Tornería Rondinara. Todos los derechos reservados.</p>
             </div>
         </footer>
     );

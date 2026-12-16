@@ -1,49 +1,54 @@
-import React from 'react';
 import Button from '../ui/Button';
+import Icon from '../ui/Icon';
+import { whatsappUrl } from '../../data/site';
+import logo from '../../assets/logo-negro.jpg';
 import './HeroSection.css';
 
-const HeroSection = () => {
-    const scrollToContact = () => {
-        const contactSection = document.getElementById('contacto');
-        if (contactSection) {
-            contactSection.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
+const proofs = ['Punteras sin desarmar', 'Diferenciales y cardanes', 'Piezas a medida', '2 sedes en Mar del Plata'];
 
-    return (
-        <section id="inicio" className="hero">
-            <div className="hero__overlay"></div>
-            <div className="container">
-                <div className="hero__content">
-                    <h1 className="hero__title">
-                        Excelencia en Servicio
-                        <br />
-                        <span className="text-red">Automotriz</span>
-                    </h1>
-                    <p className="hero__subtitle">
-                        Más de 25 años brindando soluciones profesionales en mantenimiento
-                        y reparación de vehículos
-                    </p>
-                    <div className="hero__actions">
-                        <Button variant="primary" size="large" onClick={scrollToContact}>
-                            Solicitar Servicio
-                        </Button>
-                        <Button
-                            variant="outline"
-                            size="large"
-                            onClick={() =>
-                                document
-                                    .getElementById('servicios')
-                                    ?.scrollIntoView({ behavior: 'smooth' })
-                            }
-                        >
-                            Ver Servicios
-                        </Button>
-                    </div>
+const HeroSection = () => (
+    <section id="inicio" className="hero">
+        <div className="hero__stripe" aria-hidden="true" />
+        <div className="container hero__grid">
+            <div className="hero__copy">
+                <p className="eyebrow">Tornería · Mar del Plata</p>
+                <h1 className="hero__title">
+                    Tornería para <span className="text-red">camiones</span>
+                </h1>
+                <p className="hero__highlight">
+                    Especialistas en punteras de cañonera: las reparamos o reemplazamos sin desarmar el
+                    puente.
+                </p>
+                <p className="hero__lead">
+                    También diferenciales, cardanes y piezas a medida para transporte pesado. Mandanos
+                    una foto por WhatsApp y te pasamos presupuesto para que tu camión vuelva rápido a
+                    la ruta.
+                </p>
+
+                <div className="hero__actions">
+                    <Button href={whatsappUrl()} variant="whatsapp" size="lg" icon="whatsapp">
+                        Pedir presupuesto
+                    </Button>
+                    <Button href="#locales" variant="ghost" size="lg" icon="pin">
+                        Ver locales
+                    </Button>
                 </div>
+
+                <ul className="hero__proofs">
+                    {proofs.map(proof => (
+                        <li key={proof}>
+                            <Icon name="check" size={18} />
+                            {proof}
+                        </li>
+                    ))}
+                </ul>
             </div>
-        </section>
-    );
-};
+
+            <div className="hero__visual">
+                <img src={logo} alt="" width="571" height="640" />
+            </div>
+        </div>
+    </section>
+);
 
 export default HeroSection;
